@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Step - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            background-color: #0d0d0d;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            z-index: 10;
+            animation: slideDown 2.5s ease;
+        }
+        
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo {
+            width: 55px;
+        }
+        
+        .brand {
+            font-size: 26px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #cf9c5d;
+        }
+        
+        .brand span {
+            color: white;
+        }
+        
+        .navbar-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .navbar-links li {
+            color: white;
+            font-weight: 500;
+            font-size: 15px;
+            position: relative;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .navbar-links li:hover {
+            color: #cf9c5d;
+        }
+        
+        .signin-btn {
+            padding: 10px 28px;
+            border: 2px solid #cf9c5d;
+            border-radius: 50px;
+            background-color: transparent;
+            color: #cf9c5d;
+            font-weight: 600;
+            margin-left: auto;
+            margin-right: 50px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        
+        .signin-btn:hover {
+            background-color: #cf9c5d;
+            color: #0d0d0d;
+        }
+        
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100vh;
+            padding: 0 50px;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            flex: 1;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #cf9c5d, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 2s ease;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #ccc;
+            animation: fadeInUp 2.5s ease;
+        }
+        
+        .cta-btn {
+            padding: 15px 30px;
+            background: #cf9c5d;
+            color: #0d0d0d;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 3s ease;
+        }
+        
+        .cta-btn:hover {
+            background: #b8860b;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(207, 156, 93, 0.3);
+        }
+        
+        .floating-shoes {
+            flex: 1;
+            position: relative;
+            height: 100%;
+        }
+        
+        .floating-shoe {
+            position: absolute;
+            width: 300px;
+            height: auto;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .shoe1 {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shoe2 {
+            top: 50%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        .shoe3 {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        .gallery-section {
+            padding: 100px 50px;
+            background: #111;
+            text-align: center;
+        }
+        
+        .gallery-title {
+            font-size: 3rem;
+            margin-bottom: 50px;
+            color: #cf9c5d;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .gallery-item {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(207, 156, 93, 0.2);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .gallery-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #cf9c5d;
+        }
+        
+        .gallery-item p {
+            font-size: 1.2rem;
+            color: #fff;
+        }
+        
+        .footer {
+            background: #0d0d0d;
+            padding: 50px 50px 20px;
+            color: #ccc;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-logo {
+            width: 40px;
+        }
+        
+        .footer-brand h3 {
+            color: #cf9c5d;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links li:hover {
+            color: #cf9c5d;
+        }
+        
+        .footer-social p {
+            margin-bottom: 10px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons span {
+            padding: 10px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .social-icons span:hover {
+            background: #cf9c5d;
+            color: #0d0d0d;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                height: auto;
+                padding: 100px 20px;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .floating-shoes {
+                margin-top: 50px;
+            }
+            .floating-shoe {
+                width: 200px;
+            }
+            .gallery-section {
+                padding: 50px 20px;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <img src="vite.svg" alt="Logo" class="logo" />
+            <h2 class="brand">Gold <span>Step</span></h2>
+        </div>
+        <ul class="navbar-links">
+            <li>Home</li>
+            <li>Shop</li>
+            <li>Collection</li>
+            <li>Contact</li>
+        </ul>
+        <button class="signin-btn" onclick="window.open('login.html', '_blank')">Sign In</button>
+    </nav>
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Step into Luxury</h1>
+            <p class="hero-subtitle">Discover the perfect pair that floats with style and elegance.</p>
+            <button class="cta-btn">Shop Now</button>
+        </div>
+        <div class="floating-shoes">
+            <img src="shoe1.png" alt="Floating Shoe 1" class="floating-shoe shoe1" />
+            <img src="shoe2.png" alt="Floating Shoe 2" class="floating-shoe shoe2" />
+            <img src="shoe3.png" alt="Floating Shoe 3" class="floating-shoe shoe3" />
+        </div>
+    </div>
+    <div class="gallery-section">
+        <h2 class="gallery-title">Our Collection</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="shoe1.png" alt="Classic Gold" class="gallery-img" />
+                <h3>Classic Gold</h3>
+                <p>$199.99</p>
+            </div>
+            <div class="gallery-item">
+                <img src="shoe2.png" alt="Modern Elegance" class="gallery-img" />
+                <h3>Modern Elegance</h3>
+                <p>$249.99</p>
+            </div>
+            <div class="gallery-item">
+                <img src="shoe3.png" alt="Sport Luxe" class="gallery-img" />
+                <h3>Sport Luxe</h3>
+                <p>$179.99</p>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="vite.svg" alt="Logo" class="footer-logo" />
+                <h3>Gold Step</h3>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li>Home</li>
+                    <li>Shop</li>
+                    <li>Collection</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <p>Follow Us</p>
+                <div class="social-icons">
+                    <span>FB</span>
+                    <span>IG</span>
+                    <span>TW</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Gold Step. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
